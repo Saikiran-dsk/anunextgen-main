@@ -1,0 +1,200 @@
+Processing path in JwtAuthenticationFilter: /api/v1/tenant/branding
+Processing path in JwtAuthenticationFilter: /api/v1/auth/logout
+Processing path in JwtAuthenticationFilter: /api/v1/auth/logout
+Processing path in JwtAuthenticationFilter: /api/v1/auth/login
+Processing path in JwtAuthenticationFilter: /api/v1/auth/login
+2026-02-24T08:20:22.206Z DEBUG 1 --- [anunextgen-backend] [nio-8080-exec-9] org.hibernate.SQL                        : 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.first_login,
+        u1_0.last_login,
+        u1_0.name,
+        u1_0.password,
+        u1_0.password_expiry,
+        u1_0.preferences,
+        u1_0.role,
+        u1_0.team_id,
+        u1_0.tenant_id,
+        u1_0.updated_at 
+    from
+        users u1_0 
+    where
+        u1_0.email=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.first_login,
+        u1_0.last_login,
+        u1_0.name,
+        u1_0.password,
+        u1_0.password_expiry,
+        u1_0.preferences,
+        u1_0.role,
+        u1_0.team_id,
+        u1_0.tenant_id,
+        u1_0.updated_at 
+    from
+        users u1_0 
+    where
+        u1_0.email=?
+2026-02-24T08:20:22.280Z DEBUG 1 --- [anunextgen-backend] [nio-8080-exec-9] org.hibernate.SQL                        : 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.first_login,
+        u1_0.last_login,
+        u1_0.name,
+        u1_0.password,
+        u1_0.password_expiry,
+        u1_0.preferences,
+        u1_0.role,
+        u1_0.team_id,
+        u1_0.tenant_id,
+        u1_0.updated_at 
+    from
+        users u1_0 
+    where
+        u1_0.email=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.first_login,
+        u1_0.last_login,
+        u1_0.name,
+        u1_0.password,
+        u1_0.password_expiry,
+        u1_0.preferences,
+        u1_0.role,
+        u1_0.team_id,
+        u1_0.tenant_id,
+        u1_0.updated_at 
+    from
+        users u1_0 
+    where
+        u1_0.email=?
+2026-02-24T08:20:22.360Z DEBUG 1 --- [anunextgen-backend] [nio-8080-exec-9] org.hibernate.SQL                        : 
+    update
+        users 
+    set
+        email=?,
+        first_login=?,
+        last_login=?,
+        name=?,
+        password=?,
+        password_expiry=?,
+        preferences=?,
+        role=?,
+        team_id=?,
+        tenant_id=?,
+        updated_at=? 
+    where
+        id=?
+Hibernate: 
+    update
+        users 
+    set
+        email=?,
+        first_login=?,
+        last_login=?,
+        name=?,
+        password=?,
+        password_expiry=?,
+        preferences=?,
+        role=?,
+        team_id=?,
+        tenant_id=?,
+        updated_at=? 
+    where
+        id=?
+2026-02-24T08:20:22.369Z DEBUG 1 --- [anunextgen-backend] [nio-8080-exec-9] org.hibernate.SQL                        : 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.first_login,
+        u1_0.last_login,
+        u1_0.name,
+        u1_0.password,
+        u1_0.password_expiry,
+        u1_0.preferences,
+        u1_0.role,
+        u1_0.team_id,
+        u1_0.tenant_id,
+        u1_0.updated_at 
+    from
+        users u1_0 
+    where
+        u1_0.email=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.first_login,
+        u1_0.last_login,
+        u1_0.name,
+        u1_0.password,
+        u1_0.password_expiry,
+        u1_0.preferences,
+        u1_0.role,
+        u1_0.team_id,
+        u1_0.tenant_id,
+        u1_0.updated_at 
+    from
+        users u1_0 
+    where
+        u1_0.email=?
+Processing path in JwtAuthenticationFilter: /api/v1/tenant/branding
+Processing path in JwtAuthenticationFilter: /api/v1/tenant/branding
+Processing path in JwtAuthenticationFilter: /api/v1/tenant/branding
+Processing path in JwtAuthenticationFilter: /api/v1/tenant/branding
+Processing path in JwtAuthenticationFilter: /api/v1/tenant/users
+Processing JWT for email: duddukurisaikiran03@gmail.com on path: /api/v1/tenant/users
+Extracted role: ROLE_TENANT_ADMIN, tenantId: 6e76c3a9-3882-43ba-91bf-f65dfc717c67
+Authenticated user duddukurisaikiran03@gmail.com with authorities: [ROLE_TENANT_ADMIN]
+Processing path in JwtAuthenticationFilter: /api/v1/tenant/users
+2026-02-24T08:20:28.108Z DEBUG 1 --- [anunextgen-backend] [nio-8080-exec-2] org.hibernate.SQL                        : 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.first_login,
+        u1_0.last_login,
+        u1_0.name,
+        u1_0.password,
+        u1_0.password_expiry,
+        u1_0.preferences,
+        u1_0.role,
+        u1_0.team_id,
+        u1_0.tenant_id,
+        u1_0.updated_at 
+    from
+        users u1_0 
+    where
+        u1_0.tenant_id=?
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.first_login,
+        u1_0.last_login,
+        u1_0.name,
+        u1_0.password,
+        u1_0.password_expiry,
+        u1_0.preferences,
+        u1_0.role,
+        u1_0.team_id,
+        u1_0.tenant_id,
+        u1_0.updated_at 
+    from
+        users u1_0 
+    where
+        u1_0.tenant_id=?

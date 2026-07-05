@@ -1,0 +1,72 @@
+-- ============================================
+-- WORKSUITE — DATABASE INITIALIZATION SCRIPT
+-- Creates separate DB per microservice
+-- ============================================
+
+-- Infrastructure
+CREATE DATABASE keycloak_db;
+CREATE DATABASE tenant_db;
+CREATE DATABASE auth_db;
+CREATE DATABASE billing_db;
+CREATE DATABASE license_db;
+CREATE DATABASE admin_db;
+
+-- Mail
+CREATE DATABASE mail_db;
+CREATE DATABASE anumail_db;
+
+-- Productivity
+CREATE DATABASE vault_db;
+CREATE DATABASE board_db;
+CREATE DATABASE drive_db;
+CREATE DATABASE collab_db;
+CREATE DATABASE spreadsheet_db;
+CREATE DATABASE anudocs_db;
+CREATE DATABASE slides_db;
+CREATE DATABASE notes_db;
+CREATE DATABASE calendar_db;
+CREATE DATABASE planner_db;
+CREATE DATABASE anunote_db;
+
+-- Communication
+CREATE DATABASE chat_db;
+CREATE DATABASE meet_db;
+CREATE DATABASE sign_db;
+CREATE DATABASE notifications_db;
+
+-- Developer Tools
+CREATE DATABASE sharepoint_db;
+CREATE DATABASE apiclient_db;
+CREATE DATABASE git_db;
+CREATE DATABASE api_db;
+CREATE DATABASE editor_db;
+
+-- Grant all permissions to root user
+GRANT ALL PRIVILEGES ON DATABASE keycloak_db TO root;
+GRANT ALL PRIVILEGES ON DATABASE tenant_db TO root;
+GRANT ALL PRIVILEGES ON DATABASE auth_db TO root;
+GRANT ALL PRIVILEGES ON DATABASE billing_db TO root;
+GRANT ALL PRIVILEGES ON DATABASE license_db TO root;
+GRANT ALL PRIVILEGES ON DATABASE admin_db TO root;
+GRANT ALL PRIVILEGES ON DATABASE mail_db TO root;
+GRANT ALL PRIVILEGES ON DATABASE anumail_db TO root;
+GRANT ALL PRIVILEGES ON DATABASE vault_db TO root;
+GRANT ALL PRIVILEGES ON DATABASE board_db TO root;
+GRANT ALL PRIVILEGES ON DATABASE drive_db TO root;
+GRANT ALL PRIVILEGES ON DATABASE collab_db TO root;
+GRANT ALL PRIVILEGES ON DATABASE spreadsheet_db TO root;
+GRANT ALL PRIVILEGES ON DATABASE anudocs_db TO root;
+GRANT ALL PRIVILEGES ON DATABASE slides_db TO root;
+GRANT ALL PRIVILEGES ON DATABASE notes_db TO root;
+GRANT ALL PRIVILEGES ON DATABASE calendar_db TO root;
+GRANT ALL PRIVILEGES ON DATABASE planner_db TO root;
+GRANT ALL PRIVILEGES ON DATABASE chat_db TO root;
+GRANT ALL PRIVILEGES ON DATABASE meet_db TO root;
+GRANT ALL PRIVILEGES ON DATABASE sign_db TO root;
+GRANT ALL PRIVILEGES ON DATABASE notifications_db TO root;
+GRANT ALL PRIVILEGES ON DATABASE sharepoint_db TO root;
+GRANT ALL PRIVILEGES ON DATABASE apiclient_db TO root;
+GRANT ALL PRIVILEGES ON DATABASE git_db TO root;
+GRANT ALL PRIVILEGES ON DATABASE api_db TO root;
+GRANT ALL PRIVILEGES ON DATABASE editor_db TO root;
+GRANT ALL PRIVILEGES ON DATABASE anunote_db TO root;

@@ -1,0 +1,8 @@
+anunextgen-suite-backend-suite-backend-1
+anunextgen-owner-backend-owner-backend-1
+anunextgen-owner-backend-owner-pgadmin-1
+anunextgen-owner-backend-owner-redis-1
+anunextgen-suite-backend-tenant-db-1
+anunextgen-suite-backend-qdrant-1
+anunextgen-suite-backend-ollama-1
+anunextgen-owner-backend-owner-db-1

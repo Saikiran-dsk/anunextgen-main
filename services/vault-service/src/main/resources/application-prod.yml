@@ -1,0 +1,11 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://prod-db:5432/anunextgen
+    username: ${PROD_DB_USERNAME}
+    password: ${PROD_DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+encryption:
+  key: ${PROD_VAULT_KEY}

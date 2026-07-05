@@ -1,0 +1,3 @@
+ERROR:  column "active_users" does not exist
+LINE 1: SELECT active_users FROM tenants LIMIT 1;
+               ^

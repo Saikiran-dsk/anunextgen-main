@@ -1,0 +1,20 @@
+name = "anunextgen-cloud"
+main = "src/index.ts"
+compatibility_date = "2024-03-15"
+
+# R2 Storage Configuration for blobs/avatars
+[[r2_buckets]]
+binding = "PUBLIC_ASSETS"
+bucket_name = "anunextgen-assets"
+preview_bucket_name = "anunextgen-assets-dev"
+
+# D1 Database Sharding Config for Multi-Tenant Edge Storage
+[[d1_databases]]
+binding = "DB_SHARD_1"
+database_name = "tenant-shard-1"
+database_id = "xxxxx-xxxx-xxxx-xxxx-xxxxxxxxx"
+
+[[d1_databases]]
+binding = "DB_SHARD_2"
+database_name = "tenant-shard-2"
+database_id = "yyyyy-yyyy-yyyy-yyyy-yyyyyyyyy"

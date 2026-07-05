@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="description" content="ANU Dev Tools - Privacy-first developer tools platform" />
+    <meta name="keywords" content="developer tools, json formatter, xml validator, yaml converter, privacy first, offline tools" />
+    <meta name="author" content="ANU NextGen" />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://devtools.anunextgen.com/" />
+    <meta property="og:title" content="ANU Dev Tools - Privacy-First Developer Tools" />
+    <meta property="og:description" content="100% client-side processing, zero data collection, enterprise-grade security" />
+    <meta property="og:image" content="%PUBLIC_URL%/og-image.png" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://devtools.anunextgen.com/" />
+    <meta property="twitter:title" content="ANU Dev Tools - Privacy-First Developer Tools" />
+    <meta property="twitter:description" content="100% client-side processing, zero data collection, enterprise-grade security" />
+    <meta property="twitter:image" content="%PUBLIC_URL%/og-image.png" />
+
+    <!-- PWA Meta Tags -->
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+    
+    <!-- Preload critical resources -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    
+    <title>ANU Dev Tools</title>
+    
+    <!-- CSP for security -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self';" />
+</head>
+<body>
+    <noscript>
+        <div style="text-align: center; padding: 50px; font-family: Arial, sans-serif;">
+            <h1>JavaScript Required</h1>
+            <p>This application requires JavaScript to function properly.</p>
+            <p>Please enable JavaScript in your browser settings and try again.</p>
+        </div>
+    </noscript>
+    
+    <div id="root"></div>
+    
+    <!-- Accessibility skip link -->
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-primary text-primary px-4 py-2 rounded-md shadow-md z-50" style="display: none;">
+        Skip to main content
+    </a>
+    
+    <!-- Error boundary fallback -->
+    <div id="error-boundary" style="display: none; text-align: center; padding: 50px; font-family: Arial, sans-serif;">
+        <h1>Something went wrong</h1>
+        <p>We're sorry, but something unexpected happened. Please try refreshing the page.</p>
+        <button onclick="location.reload()" style="margin-top: 20px; padding: 10px 20px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer;">
+            Refresh Page
+        </button>
+    </div>
+</body>
+</html>

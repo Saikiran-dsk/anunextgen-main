@@ -1,0 +1,5 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://qa-db:5432/anunextgen
+    username: qa_user
+    password: qa_password

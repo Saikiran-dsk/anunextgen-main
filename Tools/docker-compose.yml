@@ -1,0 +1,46 @@
+version: "3.8"
+
+services:
+  backend:
+    build: ./AnuNextGen-Backend
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://db:5432/anunextgen
+      - SPRING_DATASOURCE_USERNAME=postgres
+      - SPRING_DATASOURCE_PASSWORD=postgres
+      - SPRING_JPA_HIBERNATE_DDL_AUTO=update
+    depends_on:
+      - db
+    networks:
+      - anunextgen-network
+
+  ui:
+    build: ./AnuNextGen-UI
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+    networks:
+      - anunextgen-network
+
+  db:
+    image: postgres:15-alpine
+    restart: always
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=anunextgen
+    ports:
+      - "5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    networks:
+      - anunextgen-network
+
+volumes:
+  db-data:
+
+networks:
+  anunextgen-network:
+    driver: bridge

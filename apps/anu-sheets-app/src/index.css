@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+@theme {
+  --font-headline: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-label: "Manrope", ui-sans-serif, system-ui, sans-serif;
+
+  --color-surface: #0f131d;
+  --color-surface-container: #1c1f2a;
+  --color-surface-container-low: #171b26;
+  --color-surface-container-high: #262a35;
+  --color-surface-container-highest: #313540;
+  --color-surface-container-lowest: #0a0e18;
+  
+  --color-primary: #d0bcff;
+  --color-primary-container: #a078ff;
+  --color-on-primary-container: #340080;
+  
+  --color-secondary: #b7c8e1;
+  --color-secondary-fixed: #d3e4fe;
+  
+  --color-tertiary: #ffb869;
+  --color-tertiary-container: #ca801e;
+  
+  --color-cyan-accent: #00f0ff;
+  --color-on-surface: #dfe2f1;
+  --color-on-surface-variant: #cbc3d7;
+  --color-outline-variant: #494454;
+}
+
+@layer base {
+  body {
+    @apply bg-surface text-on-surface font-body selection:bg-primary/30;
+  }
+}
+
+.glass-panel {
+  background: rgba(28, 31, 42, 0.7);
+  backdrop-filter: blur(12px);
+}
+
+.cyan-glow {
+  text-shadow: 0 0 10px rgba(0, 240, 255, 0.4);
+}
+
+.timeline-line::before {
+  content: '';
+  position: absolute;
+  left: 19px;
+  top: 40px;
+  bottom: -20px;
+  width: 2px;
+  background: linear-gradient(to bottom, #494454 0%, transparent 100%);
+}
+
+.sheet-grid-bg {
+  background-image: radial-gradient(circle, #494454 1px, transparent 1px);
+  background-size: 20px 20px;
+}

@@ -1,0 +1,531 @@
+
+ANUNEXTGEN – PRIVATE AI OFFICE SUITE
+PRODUCTION GRADE SAAS BLUEPRINT
+================================
+
+Platform Name
+-------------
+AnuNextGen Private AI Suite
+
+Vision
+------
+Build a fully private AI-powered enterprise workspace similar to:
+Google Workspace / Microsoft 365 / Zoho One
+but focused on:
+
+• Private AI
+• Self-hosted capabilities
+• Developer productivity
+• Enterprise collaboration
+
+
+================================================
+1. PLATFORM DOMAINS
+================================================
+
+main website
+
+https://anunextgen.com
+
+Owner platform
+
+https://owner.anunextgen.com
+
+Tenant workspace examples
+
+https://company1.anunextgen.com
+https://company2.anunextgen.com
+
+Custom domains
+
+https://workspace.company.com
+
+
+================================================
+2. MAIN APPLICATIONS
+================================================
+
+1. Portal Application
+2. Owner Platform
+3. Tenant Workspace
+
+
+================================================
+3. PORTAL APPLICATION (Public Website)
+================================================
+
+Purpose
+-------
+
+Marketing + product information.
+
+Features
+
+Landing page
+Product features
+Pricing plans
+Documentation
+Blog
+Contact us
+Signup
+Login
+
+
+Portal Backend
+
+lead management
+contact requests
+signup flow
+tenant creation request
+
+
+================================================
+4. OWNER PLATFORM
+================================================
+
+Purpose
+
+Manage platform tenants.
+
+Owner Features
+
+Tenant creation
+Tenant suspension
+Tenant deletion
+Subscription management
+Billing analytics
+System monitoring
+Support tools
+
+
+Owner Backend Services
+
+tenant-management-service
+billing-service
+subscription-service
+domain-service
+platform-analytics-service
+
+
+================================================
+5. TENANT WORKSPACE (ANUNEXTGEN SUITE)
+================================================
+
+Main workspace UI.
+
+Modules
+
+Dashboard
+Email
+Chat
+Meetings
+Calendar
+Drive
+Documents
+Tasks
+AI Assistant
+Developer Tools
+Admin Panel
+
+
+================================================
+6. CORE MICROSERVICES
+================================================
+
+authentication-service
+
+login
+signup
+SSO
+OAuth
+2FA
+session management
+
+
+tenant-service
+
+tenant isolation
+workspace configuration
+
+
+user-service
+
+user management
+teams
+roles
+permissions
+
+
+mail-service
+
+email platform
+
+Implementation
+
+Mailcow
+
+Features
+
+send email
+receive email
+mailboxes
+aliases
+spam filtering
+
+
+chat-service
+
+team messaging
+
+channels
+direct messages
+threads
+reactions
+presence
+
+
+meeting-service
+
+video conferencing
+
+video calls
+voice calls
+screen sharing
+meeting recording
+
+
+calendar-service
+
+event scheduling
+meeting invites
+reminders
+
+
+notification-service
+
+system notifications
+
+email
+in-app
+push
+
+
+================================================
+7. SHAREPOINT-LIKE DOCUMENT PLATFORM
+================================================
+
+Services
+
+document-service
+file-storage-service
+permission-service
+versioning-service
+sharing-service
+metadata-service
+workflow-service
+search-service
+
+
+Document Types
+
+Personal documents
+Team shared documents
+Organization documents
+
+
+Storage Technology
+
+MinIO
+
+
+Storage Layout
+
+tenant_001/
+    personal/
+    teams/
+    organization/
+
+
+Features
+
+file upload
+file download
+folder structure
+document sharing
+permissions
+version history
+metadata tagging
+
+
+================================================
+8. REAL-TIME DOCUMENT COLLABORATION
+================================================
+
+Technology
+
+TipTap
+Yjs
+WebSockets
+
+Features
+
+real-time editing
+cursor tracking
+comments
+mentions
+
+
+================================================
+9. FILE STORAGE (DRIVE)
+================================================
+
+file-service
+
+upload
+download
+sharing
+versioning
+permissions
+
+
+================================================
+10. AI PLATFORM
+================================================
+
+ai-service
+
+Models
+
+Ollama
+Qwen
+
+Capabilities
+
+AI chat assistant
+document summarization
+meeting summaries
+email drafting
+code assistance
+
+
+================================================
+11. DEVELOPER PLATFORM
+================================================
+
+git-service
+
+Technology
+
+Gitea
+
+Features
+
+repositories
+pull requests
+issues
+code browsing
+
+
+Developer Tools
+
+API client
+formatting tools
+conversion tools
+
+
+================================================
+12. AUTOMATION SYSTEM
+================================================
+
+automation-service
+
+Technology
+
+n8n
+
+Example Workflows
+
+email received → create task
+meeting ended → generate AI summary
+
+
+================================================
+13. GLOBAL SEARCH
+================================================
+
+search-service
+
+Technology
+
+OpenSearch
+
+Search across
+
+emails
+documents
+files
+chat messages
+tasks
+repositories
+
+
+================================================
+14. ANALYTICS PLATFORM
+================================================
+
+analytics-service
+
+workspace analytics
+usage metrics
+system monitoring
+
+
+================================================
+15. SECURITY
+================================================
+
+tenant isolation
+
+tenant_id in all tables
+
+Row Level Security
+
+Encryption
+
+TLS everywhere
+
+
+================================================
+16. INFRASTRUCTURE
+================================================
+
+API Gateway
+
+routing
+authentication validation
+rate limiting
+
+
+Message Broker
+
+Kafka
+
+
+Cache
+
+Redis
+
+
+Database
+
+PostgreSQL
+
+
+Object Storage
+
+MinIO
+
+
+================================================
+17. OBSERVABILITY
+================================================
+
+Logging
+
+ELK Stack
+
+
+Metrics
+
+Prometheus
+Grafana
+
+
+Tracing
+
+OpenTelemetry
+
+
+================================================
+18. CI/CD
+================================================
+
+Source Control
+
+Gitea
+
+
+Pipeline
+
+build
+test
+security scan
+deploy
+
+
+================================================
+19. DEPLOYMENT
+================================================
+
+Containerization
+
+Docker
+
+
+Orchestration
+
+Kubernetes
+
+
+Environments
+
+dev
+qa
+prod
+
+
+================================================
+20. DEVELOPMENT PHASE PLAN
+================================================
+
+Phase 1
+
+authentication
+tenant system
+chat
+files
+notes
+
+
+Phase 2
+
+meetings
+calendar
+email
+notifications
+
+
+Phase 3
+
+document collaboration
+search
+AI assistant
+
+
+Phase 4
+
+enterprise features
+analytics
+audit logs
+billing
+
+
+Phase 5
+
+mobile apps
+marketplace integrations
+
+
+END OF DOCUMENT
+
+ANUNEXTGEN PRIVATE AI SUITE ARCHITECTURE

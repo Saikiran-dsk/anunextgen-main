@@ -1,0 +1,13 @@
+{
+    "welcome": "Witamy w AnuNextGen",
+    "tools": "Narzędzia",
+    "json_formatter": "Formater JSON",
+    "xml_formatter": "Formater XML",
+    "convert": "Konwertuj",
+    "input": "Wejście",
+    "output": "Wyjście",
+    "documentation": "Dokumentacja",
+    "search_placeholder": "Szukaj narzędzi...",
+    "theme_dark": "Tryb ciemny",
+    "theme_light": "Tryb jasny"
+}

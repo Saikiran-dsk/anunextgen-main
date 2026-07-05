@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+:root {
+  --color-anu-primary: #3b82f6;
+  --color-anu-accent: #8b5cf6;
+  --color-anu-neon: #00f2ff;
+  --color-anu-purple: #bc00ff;
+}
+
+@layer base {
+  body {
+    background: 
+      radial-gradient(circle at 0% 0%, rgba(139, 92, 246, 0.15), transparent 40%),
+      radial-gradient(circle at 100% 0%, rgba(59, 130, 246, 0.15), transparent 40%),
+      radial-gradient(circle at 50% 50%, #030712, #000);
+    min-height: 100vh;
+    margin: 0;
+    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    color: #e2e8f0;
+    overflow: hidden;
+  }
+}
+
+@layer components {
+  .glass-card {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(25px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 2rem;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+
+  .glass-card:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(59, 130, 246, 0.3);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 48px 0 rgba(59, 130, 246, 0.15);
+  }
+  
+  .glass-sidebar {
+    background: rgba(2, 6, 23, 0.4);
+    backdrop-filter: blur(60px);
+    border-right: 1px solid rgba(255, 255, 255, 0.03);
+  }
+
+  .glass-panel {
+    background: rgba(255, 255, 255, 0.015);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 1.25rem;
+  }
+
+  .glow-blue {
+    box-shadow: 0 0 20px rgba(0, 242, 255, 0.2);
+    border-color: rgba(0, 242, 255, 0.4);
+  }
+
+  .neon-blue {
+    text-shadow: 0 0 8px rgba(0, 242, 255, 0.6), 0 0 16px rgba(0, 242, 255, 0.3);
+  }
+  
+  .neon-purple {
+    text-shadow: 0 0 8px rgba(188, 0, 255, 0.6), 0 0 16px rgba(188, 0, 255, 0.3);
+  }
+
+  .nebula-aura {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 60vw;
+    height: 60vh;
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, transparent 70%);
+    filter: blur(100px);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: -1;
+    animation: floating-aura 10s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes floating-aura {
+  0% { transform: translate(-50%, -55%) scale(1); opacity: 0.5; }
+  100% { transform: translate(-45%, -45%) scale(1.2); opacity: 0.8; }
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 2px;
+  height: 2px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, var(--color-anu-primary), var(--color-anu-accent));
+  border-radius: 10px;
+}

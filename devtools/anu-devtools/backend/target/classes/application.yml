@@ -1,0 +1,184 @@
+# ANU DevTools Application Configuration
+# Spring Boot 21 + PostgreSQL configuration
+
+spring:
+  application:
+    name: anu-devtools-backend
+  
+  # Database Configuration
+  datasource:
+    url: jdbc:postgresql://localhost:5432/anu_devtools
+    username: ${DB_USERNAME:anu_devtools_user}
+    password: ${DB_PASSWORD:anu_devtools_pass}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+  
+  # JPA Configuration
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          lob:
+            non_contextual_creation: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        dialect.storage_engine: innodb
+  
+  # Cache Configuration
+  cache:
+    type: redis
+    redis:
+      time-to-live: 600000  # 10 minutes
+      key-prefix: ANU_DEVTOOLS_
+      use-key-prefix: true
+  
+  # Redis Configuration
+  redis:
+    host: localhost
+    port: 6379
+    password: ${REDIS_PASSWORD:}
+    timeout: 2000ms
+    database: 0
+    lettuce:
+      pool:
+        max-active: 8
+        max-idle: 8
+        min-idle: 0
+  
+  # Security Configuration
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${OAUTH2_ISSUER_URI:http://localhost:8080/auth/realms/anu-devtools}
+  
+  # CORS Configuration
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000,http://localhost:3001}
+    allowed-methods: GET,POST,PUT,DELETE,OPTIONS
+    allowed-headers: "*"
+    max-age: 3600
+  
+  # Server Configuration
+  server:
+    port: ${SERVER_PORT:8080}
+    servlet:
+      context-path: /api
+    compression:
+      enabled: true
+      mime-types: text/html,text/xml,text/plain,text/css,text/javascript,application/javascript,application/json,application/xml
+      min-response-size: 1024
+  
+  # Logging Configuration
+  logging:
+    level:
+      com.anunextgen.devtools: INFO
+      org.springframework.security: INFO
+      org.springframework.data.jpa: INFO
+      org.hibernate.SQL: DEBUG
+      org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+    pattern:
+      console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+      file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+    file:
+      name: logs/anu-devtools.log
+      max-size: 10MB
+      max-history: 30
+  
+  # Actuator Configuration
+  actuator:
+    endpoints:
+      web:
+        exposure:
+          include: health,info,metrics,env,beans,configprops
+    endpoint:
+      health:
+        show-details: when_authorized
+        roles: ADMIN
+      metrics:
+        enabled: true
+  
+  # Mail Configuration (for notifications)
+  mail:
+    host: ${MAIL_HOST:smtp.gmail.com}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+        debug: false
+  
+  # File Upload Configuration
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+      enabled: true
+  
+  # Session Configuration
+  session:
+    timeout: 30m
+    store-type: redis
+
+# Custom Application Properties
+app:
+  name: ANU DevTools
+  version: 1.0.0
+  description: Enterprise DevTools Platform
+  jwt:
+    secret: ${JWT_SECRET:anu-devtools-secret-key-change-in-production}
+    expiration: 86400000  # 24 hours in milliseconds
+  tenant:
+    default-storage-limit: 1073741824  # 1GB in bytes
+    max-users-per-tenant: 1000
+  tool:
+    max-input-size: 10485760  # 10MB in bytes
+    max-output-size: 10485760  # 10MB in bytes
+    execution-timeout: 300000  # 5 minutes in milliseconds
+  security:
+    allowed-origins:
+      - "http://localhost:3000"
+      - "http://localhost:3001"
+      - "https://devtools.anunextgen.com"
+    allowed-headers: "*"
+    allowed-methods: "GET,POST,PUT,DELETE,OPTIONS"
+  monitoring:
+    enabled: true
+    metrics-interval: 60000  # 1 minute
+    health-check-interval: 30000  # 30 seconds
+
+# Database Migration Configuration
+flyway:
+  enabled: true
+  locations: classpath:db/migration
+  baseline-on-migrate: true
+  validate-on-migrate: true
+
+# Swagger/OpenAPI Configuration
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    config-url: /v3/api-docs/swagger-config
+    oauth:
+      client-id: anu-devtools-ui
+      client-secret: anu-devtools-secret
+      realm: anu-devtools-realm
+      app-name: anu-devtools
+      scope-separator: " "
+      additional-query-string-parameters: {}

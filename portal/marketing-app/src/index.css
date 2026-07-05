@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+:root {
+  --color-anu-primary: #3b82f6;
+  --color-anu-accent: #6366f1;
+  --color-anu-surface: rgba(15, 23, 42, 0.4);
+  --color-anu-border: rgba(255, 255, 255, 0.08);
+  --color-anu-bg: #020617;
+}
+
+@layer base {
+  body {
+    background: radial-gradient(circle at 50% -20%, #1e293b 0%, #020617 100%);
+    color: #f8fafc;
+    min-height: 100vh;
+    margin: 0;
+    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Professional Dropdown Fix */
+  option {
+    background-color: #0f172a;
+    color: white;
+    padding: 12px;
+  }
+
+  select {
+    color-scheme: dark;
+  }
+}
+
+@layer components {
+  .glass-card {
+    background: var(--color-anu-surface);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--color-anu-border);
+    border-radius: 1.5rem;
+    box-shadow: 0 4px 32px -8px rgba(0, 0, 0, 0.8);
+  }
+
+  .glass-input {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0.75rem;
+    transition: all 0.2s ease-in-out;
+  }
+
+  .glass-input:focus {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(59, 130, 246, 0.4);
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+  }
+
+  .premium-gradient-text {
+    background: linear-gradient(to bottom, #fff 0%, #cbd5e1 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .primary-button {
+    background: linear-gradient(to bottom, #3b82f6, #2563eb);
+    color: white;
+    font-weight: 600;
+    padding: 1rem 1.5rem;
+    border-radius: 0.75rem;
+    transition: all 0.2s;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+  }
+
+  .primary-button:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 16px rgba(37, 99, 235, 0.3);
+    background: linear-gradient(to bottom, #60a5fa, #3b82f6);
+  }
+
+  .primary-button:active:not(:disabled) {
+    transform: translateY(0);
+  }
+}
+
+@keyframes subtle-float {
+  0%, 100% { transform: translateY(0); opacity: 0.4; }
+  50% { transform: translateY(-15px); opacity: 0.6; }
+}
+
+.animate-subtle-float {
+  animation: subtle-float 10s ease-in-out infinite;
+}

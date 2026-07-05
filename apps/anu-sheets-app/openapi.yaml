@@ -1,0 +1,131 @@
+openapi: 3.0.0
+info:
+  title: AnuSheets API
+  version: 1.0.0
+  description: API for AnuSheets application. Designed to be implemented in Spring Boot.
+servers:
+  - url: http://localhost:3000/api
+paths:
+  /sheets:
+    get:
+      summary: Get all sheets
+      responses:
+        '200':
+          description: A list of sheets
+    post:
+      summary: Create a new sheet
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Sheet'
+      responses:
+        '201':
+          description: Created
+  /sheets/{id}:
+    patch:
+      summary: Update a sheet
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SheetUpdate'
+      responses:
+        '200':
+          description: Updated
+    delete:
+      summary: Delete a sheet
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '204':
+          description: Deleted
+  /activities:
+    get:
+      summary: Get all activities
+      responses:
+        '200':
+          description: A list of activities
+    post:
+      summary: Create a new activity
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Activity'
+      responses:
+        '201':
+          description: Created
+  /shared:
+    get:
+      summary: Get all shared files
+      responses:
+        '200':
+          description: A list of shared files
+    post:
+      summary: Share a file
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SharedFile'
+      responses:
+        '201':
+          description: Created
+
+components:
+  schemas:
+    Sheet:
+      type: object
+      properties:
+        id: { type: string }
+        title: { type: string }
+        owner: { type: string }
+        modifiedAt: { type: string }
+        type: { type: string, enum: [financial, tax, marketing, engineering, roadmap] }
+        tabs: { type: integer }
+        rows: { type: string }
+        isStarred: { type: boolean }
+    SheetUpdate:
+      type: object
+      properties:
+        title: { type: string }
+        isStarred: { type: boolean }
+    Activity:
+      type: object
+      properties:
+        id: { type: string }
+        sheetId: { type: string }
+        title: { type: string }
+        description: { type: string }
+        time: { type: string }
+        duration: { type: string }
+        category: { type: string }
+        iconName: { type: string }
+        iconColor: { type: string }
+        group: { type: string, enum: [Today, Yesterday, Earlier this week] }
+    SharedFile:
+      type: object
+      properties:
+        id: { type: string }
+        title: { type: string }
+        department: { type: string }
+        sharedBy: { type: string }
+        dateShared: { type: string }
+        accessLevel: { type: string, enum: [Editor, Viewer] }
+        iconName: { type: string }
+        iconColor: { type: string }

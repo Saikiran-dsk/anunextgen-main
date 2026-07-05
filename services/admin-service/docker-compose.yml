@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  admin-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8104:8104"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/anunextgen
+      - SPRING_DATASOURCE_USERNAME=anunextgen
+      - SPRING_DATASOURCE_PASSWORD=anunextgen
+      - RAZORPAY_KEY_ID=${RAZORPAY_KEY_ID}
+      - RAZORPAY_KEY_SECRET=${RAZORPAY_KEY_SECRET}
+    depends_on:
+      - postgres
+    networks:
+      - anunextgen-network
+
+networks:
+  anunextgen-network:
+    external: true

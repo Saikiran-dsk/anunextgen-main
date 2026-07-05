@@ -1,0 +1,13 @@
+{
+    "welcome": "Välkommen till AnuNextGen",
+    "tools": "Verktyg",
+    "json_formatter": "JSON Formaterare",
+    "xml_formatter": "XML Formaterare",
+    "convert": "Konvertera",
+    "input": "Ingång",
+    "output": "Utgång",
+    "documentation": "Dokumentation",
+    "search_placeholder": "Sök verktyg...",
+    "theme_dark": "Mörkt läge",
+    "theme_light": "Ljust läge"
+}

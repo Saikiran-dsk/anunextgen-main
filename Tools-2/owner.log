@@ -1,0 +1,172 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.0)
+
+2026-02-24T08:05:05.493Z  INFO 1 --- [anunextgen-owner-backend] [           main] c.a.owner.AnuNextGenOwnerApplication     : Starting AnuNextGenOwnerApplication v0.0.1-SNAPSHOT using Java 21.0.10 with PID 1 (/app/app.jar started by root in /app)
+2026-02-24T08:05:05.498Z  INFO 1 --- [anunextgen-owner-backend] [           main] c.a.owner.AnuNextGenOwnerApplication     : No active profile set, falling back to 1 default profile: "default"
+2026-02-24T08:05:08.332Z  INFO 1 --- [anunextgen-owner-backend] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-02-24T08:05:08.336Z  INFO 1 --- [anunextgen-owner-backend] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-02-24T08:05:08.862Z  INFO 1 --- [anunextgen-owner-backend] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 498 ms. Found 9 JPA repository interfaces.
+2026-02-24T08:05:08.934Z  INFO 1 --- [anunextgen-owner-backend] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-02-24T08:05:08.939Z  INFO 1 --- [anunextgen-owner-backend] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-02-24T08:05:08.989Z  INFO 1 --- [anunextgen-owner-backend] [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.anunextgen.owner.repository.AuditLogRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-24T08:05:08.991Z  INFO 1 --- [anunextgen-owner-backend] [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.anunextgen.owner.repository.FeatureFlagRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-24T08:05:08.991Z  INFO 1 --- [anunextgen-owner-backend] [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.anunextgen.owner.repository.InvoiceRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-24T08:05:08.993Z  INFO 1 --- [anunextgen-owner-backend] [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.anunextgen.owner.repository.LicenseValidationRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-24T08:05:08.994Z  INFO 1 --- [anunextgen-owner-backend] [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.anunextgen.owner.repository.PlatformAdminRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-24T08:05:08.994Z  INFO 1 --- [anunextgen-owner-backend] [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.anunextgen.owner.repository.SupportTicketRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-24T08:05:08.995Z  INFO 1 --- [anunextgen-owner-backend] [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.anunextgen.owner.repository.TenantRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-24T08:05:08.996Z  INFO 1 --- [anunextgen-owner-backend] [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.anunextgen.owner.repository.TicketCommentRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-24T08:05:08.998Z  INFO 1 --- [anunextgen-owner-backend] [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.anunextgen.owner.repository.UsageReportRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-24T08:05:08.998Z  INFO 1 --- [anunextgen-owner-backend] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 25 ms. Found 0 Redis repository interfaces.
+2026-02-24T08:05:10.901Z  INFO 1 --- [anunextgen-owner-backend] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8081 (http)
+2026-02-24T08:05:10.934Z  INFO 1 --- [anunextgen-owner-backend] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-02-24T08:05:10.935Z  INFO 1 --- [anunextgen-owner-backend] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.33]
+2026-02-24T08:05:11.003Z  INFO 1 --- [anunextgen-owner-backend] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-02-24T08:05:11.006Z  INFO 1 --- [anunextgen-owner-backend] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 5366 ms
+2026-02-24T08:05:11.445Z  INFO 1 --- [anunextgen-owner-backend] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-02-24T08:05:11.655Z  INFO 1 --- [anunextgen-owner-backend] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.2.Final
+2026-02-24T08:05:11.729Z  INFO 1 --- [anunextgen-owner-backend] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-02-24T08:05:13.134Z  INFO 1 --- [anunextgen-owner-backend] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-02-24T08:05:13.214Z  INFO 1 --- [anunextgen-owner-backend] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-02-24T08:05:13.879Z  INFO 1 --- [anunextgen-owner-backend] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@75add13c
+2026-02-24T08:05:13.887Z  INFO 1 --- [anunextgen-owner-backend] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-02-24T08:05:14.076Z  WARN 1 --- [anunextgen-owner-backend] [           main] org.hibernate.orm.deprecation            : HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-02-24T08:05:14.176Z  INFO 1 --- [anunextgen-owner-backend] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 15.16
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-02-24T08:05:17.721Z  INFO 1 --- [anunextgen-owner-backend] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-02-24T08:05:18.934Z  INFO 1 --- [anunextgen-owner-backend] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-02-24T08:05:19.984Z  INFO 1 --- [anunextgen-owner-backend] [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-02-24T08:05:21.367Z  INFO 1 --- [anunextgen-owner-backend] [           main] eAuthenticationProviderManagerConfigurer : Global AuthenticationManager configured with AuthenticationProvider bean with name authenticationProvider
+2026-02-24T08:05:21.368Z  WARN 1 --- [anunextgen-owner-backend] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used by Spring Security for automatically configuring username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider. If the current configuration is intentional, to turn off this warning, increase the logging level of 'org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer' to ERROR
+New RSA Key pair generated and saved to keys/private.pem and keys/public.pem
+2026-02-24T08:05:23.439Z  WARN 1 --- [anunextgen-owner-backend] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-02-24T08:05:24.501Z DEBUG 1 --- [anunextgen-owner-backend] [           main] o.s.s.web.DefaultSecurityFilterChain     : Will secure any request with filters: DisableEncodeUrlFilter, WebAsyncManagerIntegrationFilter, SecurityContextHolderFilter, HeaderWriterFilter, CorsFilter, LogoutFilter, JwtAuthenticationFilter, RequestCacheAwareFilter, SecurityContextHolderAwareRequestFilter, AnonymousAuthenticationFilter, SessionManagementFilter, ExceptionTranslationFilter, AuthorizationFilter
+2026-02-24T08:05:25.898Z  INFO 1 --- [anunextgen-owner-backend] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8081 (http) with context path '/'
+2026-02-24T08:05:25.933Z  INFO 1 --- [anunextgen-owner-backend] [           main] c.a.owner.AnuNextGenOwnerApplication     : Started AnuNextGenOwnerApplication in 21.498 seconds (process running for 21.922)
+Hibernate: select count(*) from platform_admins pa1_0
+2026-02-24T08:09:29.658Z  INFO 1 --- [anunextgen-owner-backend] [nio-8081-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-02-24T08:09:29.659Z  INFO 1 --- [anunextgen-owner-backend] [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-02-24T08:09:29.663Z  INFO 1 --- [anunextgen-owner-backend] [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 4 ms
+2026-02-24T08:09:29.713Z DEBUG 1 --- [anunextgen-owner-backend] [nio-8081-exec-2] o.s.security.web.FilterChainProxy        : Securing GET /api/v1/features/6e76c3a9-3882-43ba-91bf-f65dfc717c67
+2026-02-24T08:09:29.713Z DEBUG 1 --- [anunextgen-owner-backend] [nio-8081-exec-1] o.s.security.web.FilterChainProxy        : Securing GET /api/v1/tenants/6e76c3a9-3882-43ba-91bf-f65dfc717c67
+2026-02-24T08:09:29.713Z DEBUG 1 --- [anunextgen-owner-backend] [nio-8081-exec-5] o.s.security.web.FilterChainProxy        : Securing GET /api/v1/license/validations/tenant/6e76c3a9-3882-43ba-91bf-f65dfc717c67
+2026-02-24T08:09:29.713Z DEBUG 1 --- [anunextgen-owner-backend] [nio-8081-exec-4] o.s.security.web.FilterChainProxy        : Securing GET /api/v1/telemetry/report/6e76c3a9-3882-43ba-91bf-f65dfc717c67/history
+2026-02-24T08:09:29.713Z DEBUG 1 --- [anunextgen-owner-backend] [nio-8081-exec-3] o.s.security.web.FilterChainProxy        : Securing GET /api/v1/support/tickets/tenant/6e76c3a9-3882-43ba-91bf-f65dfc717c67
+Hibernate: select pa1_0.id,pa1_0.created_at,pa1_0.email,pa1_0.password_hash,pa1_0.role from platform_admins pa1_0 where pa1_0.email=?
+Hibernate: select pa1_0.id,pa1_0.created_at,pa1_0.email,pa1_0.password_hash,pa1_0.role from platform_admins pa1_0 where pa1_0.email=?
+Hibernate: select pa1_0.id,pa1_0.created_at,pa1_0.email,pa1_0.password_hash,pa1_0.role from platform_admins pa1_0 where pa1_0.email=?
+Hibernate: select pa1_0.id,pa1_0.created_at,pa1_0.email,pa1_0.password_hash,pa1_0.role from platform_admins pa1_0 where pa1_0.email=?
+Hibernate: select pa1_0.id,pa1_0.created_at,pa1_0.email,pa1_0.password_hash,pa1_0.role from platform_admins pa1_0 where pa1_0.email=?
+2026-02-24T08:09:31.642Z DEBUG 1 --- [anunextgen-owner-backend] [nio-8081-exec-2] o.s.security.web.FilterChainProxy        : Secured GET /api/v1/features/6e76c3a9-3882-43ba-91bf-f65dfc717c67
+2026-02-24T08:09:31.642Z DEBUG 1 --- [anunextgen-owner-backend] [nio-8081-exec-5] o.s.security.web.FilterChainProxy        : Secured GET /api/v1/license/validations/tenant/6e76c3a9-3882-43ba-91bf-f65dfc717c67
+2026-02-24T08:09:31.642Z DEBUG 1 --- [anunextgen-owner-backend] [nio-8081-exec-1] o.s.security.web.FilterChainProxy        : Secured GET /api/v1/tenants/6e76c3a9-3882-43ba-91bf-f65dfc717c67
+2026-02-24T08:09:31.642Z DEBUG 1 --- [anunextgen-owner-backend] [nio-8081-exec-3] o.s.security.web.FilterChainProxy        : Secured GET /api/v1/support/tickets/tenant/6e76c3a9-3882-43ba-91bf-f65dfc717c67
+2026-02-24T08:09:31.644Z DEBUG 1 --- [anunextgen-owner-backend] [nio-8081-exec-4] o.s.security.web.FilterChainProxy        : Secured GET /api/v1/telemetry/report/6e76c3a9-3882-43ba-91bf-f65dfc717c67/history
+Hibernate: select ff1_0.id,ff1_0.created_at,ff1_0.enabled,ff1_0.feature_key,ff1_0.tenant_id,ff1_0.updated_at from feature_flags ff1_0 where ff1_0.tenant_id=?
+Hibernate: select t1_0.id,t1_0.active_users,t1_0.billing_status,t1_0.company_name,t1_0.contact_email,t1_0.created_at,t1_0.domain,t1_0.expires_at,t1_0.favicon_url,t1_0.first_login,t1_0.grace_period_until,t1_0.hashed_password,t1_0.instance_fingerprint,t1_0.license_key,t1_0.license_key_hash,t1_0.logo_url,t1_0.max_users,t1_0.password_expiry,t1_0.plan,t1_0.primary_color,t1_0.signature,t1_0.status,t1_0.stripe_customer_id,t1_0.stripe_subscription_id,t1_0.updated_at from tenants t1_0 where t1_0.id=?
+Hibernate: select t1_0.id,t1_0.active_users,t1_0.billing_status,t1_0.company_name,t1_0.contact_email,t1_0.created_at,t1_0.domain,t1_0.expires_at,t1_0.favicon_url,t1_0.first_login,t1_0.grace_period_until,t1_0.hashed_password,t1_0.instance_fingerprint,t1_0.license_key,t1_0.license_key_hash,t1_0.logo_url,t1_0.max_users,t1_0.password_expiry,t1_0.plan,t1_0.primary_color,t1_0.signature,t1_0.status,t1_0.stripe_customer_id,t1_0.stripe_subscription_id,t1_0.updated_at from tenants t1_0 where t1_0.id=?
+Hibernate: select t1_0.id,t1_0.active_users,t1_0.billing_status,t1_0.company_name,t1_0.contact_email,t1_0.created_at,t1_0.domain,t1_0.expires_at,t1_0.favicon_url,t1_0.first_login,t1_0.grace_period_until,t1_0.hashed_password,t1_0.instance_fingerprint,t1_0.license_key,t1_0.license_key_hash,t1_0.logo_url,t1_0.max_users,t1_0.password_expiry,t1_0.plan,t1_0.primary_color,t1_0.signature,t1_0.status,t1_0.stripe_customer_id,t1_0.stripe_subscription_id,t1_0.updated_at from tenants t1_0 where t1_0.id=?
+Hibernate: select st1_0.id,st1_0.created_at,st1_0.description,st1_0.priority,st1_0.status,st1_0.subject,st1_0.tenant_id,st1_0.updated_at from support_tickets st1_0 where st1_0.tenant_id=?
+Hibernate: select ur1_0.id,ur1_0.active_users,ur1_0.api_calls,ur1_0.cpu_usage,ur1_0.memory_usage,ur1_0.metadata,ur1_0.report_date,ur1_0.storage_bytes,ur1_0.tenant_id,ur1_0.timestamp,ur1_0.total_chats from usage_reports ur1_0 where ur1_0.tenant_id=? order by ur1_0.timestamp desc
+Hibernate: select lv1_0.id,lv1_0.instance_fingerprint,lv1_0.ip_address,lv1_0.reason,lv1_0.success,lv1_0.tenant_id,lv1_0.timestamp,lv1_0.user_agent from license_validations lv1_0 where lv1_0.tenant_id=? order by lv1_0.timestamp desc
+2026-02-24T08:09:31.777Z DEBUG 1 --- [anunextgen-owner-backend] [nio-8081-exec-6] o.s.security.web.FilterChainProxy        : Securing GET /api/v1/support/tickets/tenant/6e76c3a9-3882-43ba-91bf-f65dfc717c67
+Hibernate: select pa1_0.id,pa1_0.created_at,pa1_0.email,pa1_0.password_hash,pa1_0.role from platform_admins pa1_0 where pa1_0.email=?
+2026-02-24T08:09:31.788Z DEBUG 1 --- [anunextgen-owner-backend] [nio-8081-exec-7] o.s.security.web.FilterChainProxy        : Securing GET /api/v1/telemetry/report/6e76c3a9-3882-43ba-91bf-f65dfc717c67/history
+2026-02-24T08:09:31.791Z DEBUG 1 --- [anunextgen-owner-backend] [nio-8081-exec-8] o.s.security.web.FilterChainProxy        : Securing GET /api/v1/features/6e76c3a9-3882-43ba-91bf-f65dfc717c67
+2026-02-24T08:09:31.794Z DEBUG 1 --- [anunextgen-owner-backend] [nio-8081-exec-6] o.s.security.web.FilterChainProxy        : Secured GET /api/v1/support/tickets/tenant/6e76c3a9-3882-43ba-91bf-f65dfc717c67
+Hibernate: select pa1_0.id,pa1_0.created_at,pa1_0.email,pa1_0.password_hash,pa1_0.role from platform_admins pa1_0 where pa1_0.email=?
+2026-02-24T08:09:31.796Z DEBUG 1 --- [anunextgen-owner-backend] [nio-8081-exec-9] o.s.security.web.FilterChainProxy        : Securing GET /api/v1/license/validations/tenant/6e76c3a9-3882-43ba-91bf-f65dfc717c67
+Hibernate: select pa1_0.id,pa1_0.created_at,pa1_0.email,pa1_0.password_hash,pa1_0.role from platform_admins pa1_0 where pa1_0.email=?
+Hibernate: select t1_0.id,t1_0.active_users,t1_0.billing_status,t1_0.company_name,t1_0.contact_email,t1_0.created_at,t1_0.domain,t1_0.expires_at,t1_0.favicon_url,t1_0.first_login,t1_0.grace_period_until,t1_0.hashed_password,t1_0.instance_fingerprint,t1_0.license_key,t1_0.license_key_hash,t1_0.logo_url,t1_0.max_users,t1_0.password_expiry,t1_0.plan,t1_0.primary_color,t1_0.signature,t1_0.status,t1_0.stripe_customer_id,t1_0.stripe_subscription_id,t1_0.updated_at from tenants t1_0 where t1_0.id=?
+Hibernate: select pa1_0.id,pa1_0.created_at,pa1_0.email,pa1_0.password_hash,pa1_0.role from platform_admins pa1_0 where pa1_0.email=?
+2026-02-24T08:09:31.806Z DEBUG 1 --- [anunextgen-owner-backend] [nio-8081-exec-7] o.s.security.web.FilterChainProxy        : Secured GET /api/v1/telemetry/report/6e76c3a9-3882-43ba-91bf-f65dfc717c67/history
+Hibernate: select st1_0.id,st1_0.created_at,st1_0.description,st1_0.priority,st1_0.status,st1_0.subject,st1_0.tenant_id,st1_0.updated_at from support_tickets st1_0 where st1_0.tenant_id=?
+Hibernate: select t1_0.id,t1_0.active_users,t1_0.billing_status,t1_0.company_name,t1_0.contact_email,t1_0.created_at,t1_0.domain,t1_0.expires_at,t1_0.favicon_url,t1_0.first_login,t1_0.grace_period_until,t1_0.hashed_password,t1_0.instance_fingerprint,t1_0.license_key,t1_0.license_key_hash,t1_0.logo_url,t1_0.max_users,t1_0.password_expiry,t1_0.plan,t1_0.primary_color,t1_0.signature,t1_0.status,t1_0.stripe_customer_id,t1_0.stripe_subscription_id,t1_0.updated_at from tenants t1_0 where t1_0.id=?
+2026-02-24T08:09:31.811Z DEBUG 1 --- [anunextgen-owner-backend] [nio-8081-exec-8] o.s.security.web.FilterChainProxy        : Secured GET /api/v1/features/6e76c3a9-3882-43ba-91bf-f65dfc717c67
+Hibernate: select ff1_0.id,ff1_0.created_at,ff1_0.enabled,ff1_0.feature_key,ff1_0.tenant_id,ff1_0.updated_at from feature_flags ff1_0 where ff1_0.tenant_id=?
+Hibernate: select ur1_0.id,ur1_0.active_users,ur1_0.api_calls,ur1_0.cpu_usage,ur1_0.memory_usage,ur1_0.metadata,ur1_0.report_date,ur1_0.storage_bytes,ur1_0.tenant_id,ur1_0.timestamp,ur1_0.total_chats from usage_reports ur1_0 where ur1_0.tenant_id=? order by ur1_0.timestamp desc
+2026-02-24T08:09:31.820Z DEBUG 1 --- [anunextgen-owner-backend] [nio-8081-exec-9] o.s.security.web.FilterChainProxy        : Secured GET /api/v1/license/validations/tenant/6e76c3a9-3882-43ba-91bf-f65dfc717c67
+Hibernate: select t1_0.id,t1_0.active_users,t1_0.billing_status,t1_0.company_name,t1_0.contact_email,t1_0.created_at,t1_0.domain,t1_0.expires_at,t1_0.favicon_url,t1_0.first_login,t1_0.grace_period_until,t1_0.hashed_password,t1_0.instance_fingerprint,t1_0.license_key,t1_0.license_key_hash,t1_0.logo_url,t1_0.max_users,t1_0.password_expiry,t1_0.plan,t1_0.primary_color,t1_0.signature,t1_0.status,t1_0.stripe_customer_id,t1_0.stripe_subscription_id,t1_0.updated_at from tenants t1_0 where t1_0.id=?
+Hibernate: select lv1_0.id,lv1_0.instance_fingerprint,lv1_0.ip_address,lv1_0.reason,lv1_0.success,lv1_0.tenant_id,lv1_0.timestamp,lv1_0.user_agent from license_validations lv1_0 where lv1_0.tenant_id=? order by lv1_0.timestamp desc
+Hibernate: select t1_0.id,t1_0.active_users,t1_0.billing_status,t1_0.company_name,t1_0.contact_email,t1_0.created_at,t1_0.domain,t1_0.expires_at,t1_0.favicon_url,t1_0.first_login,t1_0.grace_period_until,t1_0.hashed_password,t1_0.instance_fingerprint,t1_0.license_key,t1_0.license_key_hash,t1_0.logo_url,t1_0.max_users,t1_0.password_expiry,t1_0.plan,t1_0.primary_color,t1_0.signature,t1_0.status,t1_0.stripe_customer_id,t1_0.stripe_subscription_id,t1_0.updated_at from tenants t1_0 where t1_0.id=?
+2026-02-24T08:09:32.322Z DEBUG 1 --- [anunextgen-owner-backend] [io-8081-exec-10] o.s.security.web.FilterChainProxy        : Securing GET /api/v1/tenants/6e76c3a9-3882-43ba-91bf-f65dfc717c67
+Hibernate: select pa1_0.id,pa1_0.created_at,pa1_0.email,pa1_0.password_hash,pa1_0.role from platform_admins pa1_0 where pa1_0.email=?
+2026-02-24T08:09:32.332Z DEBUG 1 --- [anunextgen-owner-backend] [io-8081-exec-10] o.s.security.web.FilterChainProxy        : Secured GET /api/v1/tenants/6e76c3a9-3882-43ba-91bf-f65dfc717c67
+2026-02-24T08:14:12.985Z DEBUG 1 --- [anunextgen-owner-backend] [nio-8081-exec-4] o.s.security.web.FilterChainProxy        : Securing GET /api/v1/dashboard/stats
+Hibernate: select pa1_0.id,pa1_0.created_at,pa1_0.email,pa1_0.password_hash,pa1_0.role from platform_admins pa1_0 where pa1_0.email=?
+2026-02-24T08:14:13.002Z DEBUG 1 --- [anunextgen-owner-backend] [nio-8081-exec-4] o.s.security.web.FilterChainProxy        : Secured GET /api/v1/dashboard/stats
+Hibernate: select count(*) from tenants t1_0
+Hibernate: select count(t1_0.id) from tenants t1_0 where t1_0.status=?
+2026-02-24T08:14:13.048Z DEBUG 1 --- [anunextgen-owner-backend] [nio-8081-exec-2] o.s.security.web.FilterChainProxy        : Securing GET /api/v1/dashboard/stats
+Hibernate: select pa1_0.id,pa1_0.created_at,pa1_0.email,pa1_0.password_hash,pa1_0.role from platform_admins pa1_0 where pa1_0.email=?
+2026-02-24T08:14:13.058Z DEBUG 1 --- [anunextgen-owner-backend] [nio-8081-exec-2] o.s.security.web.FilterChainProxy        : Secured GET /api/v1/dashboard/stats
+Hibernate: select count(*) from tenants t1_0
+Hibernate: select count(t1_0.id) from tenants t1_0 where t1_0.status=?
+2026-02-24T08:18:57.105Z DEBUG 1 --- [anunextgen-owner-backend] [nio-8081-exec-5] o.s.security.web.FilterChainProxy        : Securing POST /api/v1/auth/login
+2026-02-24T08:18:57.155Z DEBUG 1 --- [anunextgen-owner-backend] [nio-8081-exec-5] o.s.s.w.a.AnonymousAuthenticationFilter  : Set SecurityContextHolder to anonymous SecurityContext
+2026-02-24T08:18:57.155Z DEBUG 1 --- [anunextgen-owner-backend] [nio-8081-exec-5] o.s.security.web.FilterChainProxy        : Secured POST /api/v1/auth/login
+Login attempt for email: admin@anunextgen.com
+Hibernate: select pa1_0.id,pa1_0.created_at,pa1_0.email,pa1_0.password_hash,pa1_0.role from platform_admins pa1_0 where pa1_0.email=?
+2026-02-24T08:18:57.350Z DEBUG 1 --- [anunextgen-owner-backend] [nio-8081-exec-5] o.s.s.a.dao.DaoAuthenticationProvider    : Authenticated user
+Hibernate: select pa1_0.id,pa1_0.created_at,pa1_0.email,pa1_0.password_hash,pa1_0.role from platform_admins pa1_0 where pa1_0.email=?
+Login successful for user: admin@anunextgen.com
+2026-02-24T08:18:57.399Z DEBUG 1 --- [anunextgen-owner-backend] [nio-8081-exec-3] o.s.security.web.FilterChainProxy        : Securing GET /api/v1/dashboard/stats
+Hibernate: select pa1_0.id,pa1_0.created_at,pa1_0.email,pa1_0.password_hash,pa1_0.role from platform_admins pa1_0 where pa1_0.email=?
+2026-02-24T08:18:57.420Z DEBUG 1 --- [anunextgen-owner-backend] [nio-8081-exec-3] o.s.security.web.FilterChainProxy        : Secured GET /api/v1/dashboard/stats
+Hibernate: select count(*) from tenants t1_0
+Hibernate: select count(t1_0.id) from tenants t1_0 where t1_0.status=?
+2026-02-24T08:18:57.440Z DEBUG 1 --- [anunextgen-owner-backend] [nio-8081-exec-6] o.s.security.web.FilterChainProxy        : Securing GET /api/v1/dashboard/stats
+Hibernate: select pa1_0.id,pa1_0.created_at,pa1_0.email,pa1_0.password_hash,pa1_0.role from platform_admins pa1_0 where pa1_0.email=?
+2026-02-24T08:18:57.453Z DEBUG 1 --- [anunextgen-owner-backend] [nio-8081-exec-6] o.s.security.web.FilterChainProxy        : Secured GET /api/v1/dashboard/stats
+Hibernate: select count(*) from tenants t1_0
+Hibernate: select count(t1_0.id) from tenants t1_0 where t1_0.status=?
+2026-02-24T08:19:17.897Z DEBUG 1 --- [anunextgen-owner-backend] [nio-8081-exec-8] o.s.security.web.FilterChainProxy        : Securing POST /api/v1/internal/tenants/6e76c3a9-3882-43ba-91bf-f65dfc717c67/seats/increment
+2026-02-24T08:19:17.898Z DEBUG 1 --- [anunextgen-owner-backend] [nio-8081-exec-8] o.s.s.w.a.AnonymousAuthenticationFilter  : Set SecurityContextHolder to anonymous SecurityContext
+2026-02-24T08:19:17.898Z DEBUG 1 --- [anunextgen-owner-backend] [nio-8081-exec-8] o.s.security.web.FilterChainProxy        : Secured POST /api/v1/internal/tenants/6e76c3a9-3882-43ba-91bf-f65dfc717c67/seats/increment
+Hibernate: select t1_0.id,t1_0.active_users,t1_0.billing_status,t1_0.company_name,t1_0.contact_email,t1_0.created_at,t1_0.domain,t1_0.expires_at,t1_0.favicon_url,t1_0.first_login,t1_0.grace_period_until,t1_0.hashed_password,t1_0.instance_fingerprint,t1_0.license_key,t1_0.license_key_hash,t1_0.logo_url,t1_0.max_users,t1_0.password_expiry,t1_0.plan,t1_0.primary_color,t1_0.signature,t1_0.status,t1_0.stripe_customer_id,t1_0.stripe_subscription_id,t1_0.updated_at from tenants t1_0 where t1_0.id=?
+2026-02-24T08:19:17.943Z  INFO 1 --- [anunextgen-owner-backend] [nio-8081-exec-8] c.a.owner.service.AuditLogService        : Audit Log Created: UPDATE_SEATS by anonymousUser on TENANT 6e76c3a9-3882-43ba-91bf-f65dfc717c67
+Hibernate: insert into audit_logs (action,admin_username,details,ip_address,resource_id,resource_type,timestamp,id) values (?,?,?,?,?,?,?,?)
+Hibernate: update tenants set active_users=?,billing_status=?,company_name=?,contact_email=?,created_at=?,domain=?,expires_at=?,favicon_url=?,first_login=?,grace_period_until=?,hashed_password=?,instance_fingerprint=?,license_key=?,license_key_hash=?,logo_url=?,max_users=?,password_expiry=?,plan=?,primary_color=?,signature=?,status=?,stripe_customer_id=?,stripe_subscription_id=?,updated_at=? where id=?
+2026-02-24T08:19:28.184Z DEBUG 1 --- [anunextgen-owner-backend] [nio-8081-exec-7] o.s.security.web.FilterChainProxy        : Securing GET /api/v1/dashboard/stats
+Hibernate: select pa1_0.id,pa1_0.created_at,pa1_0.email,pa1_0.password_hash,pa1_0.role from platform_admins pa1_0 where pa1_0.email=?
+2026-02-24T08:19:28.201Z DEBUG 1 --- [anunextgen-owner-backend] [nio-8081-exec-7] o.s.security.web.FilterChainProxy        : Secured GET /api/v1/dashboard/stats
+Hibernate: select count(*) from tenants t1_0
+Hibernate: select count(t1_0.id) from tenants t1_0 where t1_0.status=?
+2026-02-24T08:19:28.217Z DEBUG 1 --- [anunextgen-owner-backend] [nio-8081-exec-9] o.s.security.web.FilterChainProxy        : Securing GET /api/v1/dashboard/stats
+Hibernate: select pa1_0.id,pa1_0.created_at,pa1_0.email,pa1_0.password_hash,pa1_0.role from platform_admins pa1_0 where pa1_0.email=?
+2026-02-24T08:19:28.228Z DEBUG 1 --- [anunextgen-owner-backend] [nio-8081-exec-9] o.s.security.web.FilterChainProxy        : Secured GET /api/v1/dashboard/stats
+Hibernate: select count(*) from tenants t1_0
+Hibernate: select count(t1_0.id) from tenants t1_0 where t1_0.status=?
+2026-02-24T08:20:25.584Z DEBUG 1 --- [anunextgen-owner-backend] [io-8081-exec-10] o.s.security.web.FilterChainProxy        : Securing GET /api/v1/dashboard/stats
+Hibernate: select pa1_0.id,pa1_0.created_at,pa1_0.email,pa1_0.password_hash,pa1_0.role from platform_admins pa1_0 where pa1_0.email=?
+2026-02-24T08:20:25.605Z DEBUG 1 --- [anunextgen-owner-backend] [io-8081-exec-10] o.s.security.web.FilterChainProxy        : Secured GET /api/v1/dashboard/stats
+Hibernate: select count(*) from tenants t1_0
+Hibernate: select count(t1_0.id) from tenants t1_0 where t1_0.status=?
+2026-02-24T08:20:25.625Z DEBUG 1 --- [anunextgen-owner-backend] [nio-8081-exec-4] o.s.security.web.FilterChainProxy        : Securing GET /api/v1/dashboard/stats
+Hibernate: select pa1_0.id,pa1_0.created_at,pa1_0.email,pa1_0.password_hash,pa1_0.role from platform_admins pa1_0 where pa1_0.email=?
+2026-02-24T08:20:25.693Z DEBUG 1 --- [anunextgen-owner-backend] [nio-8081-exec-4] o.s.security.web.FilterChainProxy        : Secured GET /api/v1/dashboard/stats
+Hibernate: select count(*) from tenants t1_0
+Hibernate: select count(t1_0.id) from tenants t1_0 where t1_0.status=?
+2026-02-24T08:20:51.572Z DEBUG 1 --- [anunextgen-owner-backend] [nio-8081-exec-2] o.s.security.web.FilterChainProxy        : Securing GET /api/v1/dashboard/stats
+Hibernate: select pa1_0.id,pa1_0.created_at,pa1_0.email,pa1_0.password_hash,pa1_0.role from platform_admins pa1_0 where pa1_0.email=?
+2026-02-24T08:20:51.602Z DEBUG 1 --- [anunextgen-owner-backend] [nio-8081-exec-2] o.s.security.web.FilterChainProxy        : Secured GET /api/v1/dashboard/stats
+Hibernate: select count(*) from tenants t1_0
+Hibernate: select count(t1_0.id) from tenants t1_0 where t1_0.status=?
+2026-02-24T08:20:51.653Z DEBUG 1 --- [anunextgen-owner-backend] [nio-8081-exec-5] o.s.security.web.FilterChainProxy        : Securing GET /api/v1/dashboard/stats
+Hibernate: select pa1_0.id,pa1_0.created_at,pa1_0.email,pa1_0.password_hash,pa1_0.role from platform_admins pa1_0 where pa1_0.email=?
+2026-02-24T08:20:51.680Z DEBUG 1 --- [anunextgen-owner-backend] [nio-8081-exec-5] o.s.security.web.FilterChainProxy        : Secured GET /api/v1/dashboard/stats
+Hibernate: select count(*) from tenants t1_0
+Hibernate: select count(t1_0.id) from tenants t1_0 where t1_0.status=?

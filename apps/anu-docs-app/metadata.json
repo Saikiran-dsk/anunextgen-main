@@ -1,0 +1,5 @@
+{
+  "name": "AnuDocs",
+  "description": "A full-fledged document editing platform with microservices architecture, featuring Google Docs-like editing, auto-save, and PostgreSQL integration.",
+  "requestFramePermissions": []
+}

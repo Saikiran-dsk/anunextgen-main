@@ -1,0 +1,164 @@
+version: '3.8'
+
+services:
+
+  # ─── CORE INFRASTRUCTURE ────────────────────────────────────
+
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: anunextgen
+    ports:
+      - "5432:5432"
+    command: ["postgres", "-c", "max_connections=500"]
+    volumes:
+      - ./init-db.sql:/docker-entrypoint-initdb.d/init-db.sql
+      - pg-data-v2:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U root -d anunextgen"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+
+  # ─── DATABASE MANAGEMENT ────────────────────────────────────
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@anunextgen.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+      PGADMIN_CONFIG_SERVER_MODE: 'False'
+      PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED: 'False'
+    ports:
+      - "5050:80"
+    volumes:
+      - pgadmin-data:/var/lib/pgadmin
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:24.0.2
+    command: start-dev --import-realm --health-enabled=true
+    environment:
+      KC_HOSTNAME_STRICT: "false"
+      KC_HTTP_ENABLED: "true"
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: admin
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://postgres:5432/keycloak_db
+      KC_DB_USERNAME: root
+      KC_DB_PASSWORD: password
+      KC_LOG_LEVEL: INFO
+      KC_DB_POOL_MAX_SIZE: 50
+      KC_DB_POOL_INITIAL_SIZE: 10
+      JAVA_OPTS_APPEND: "-Dkeycloak.migration.strategy=OVERWRITE_EXISTING"
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./keycloak/realm-export.json:/opt/keycloak/data/import/realm.json
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "exec 3<>/dev/tcp/127.0.0.1/8080 && echo -e \"GET /health/live HTTP/1.1\\r\\nHost: localhost\\r\\nConnection: close\\r\\n\\r\\n\" >&3 && cat <&3 | grep -q \"200 OK\""]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 40s
+
+  # ─── API GATEWAY ───────────────────────────────────
+
+  api-gateway:
+    build: ./api-gateway
+    ports:
+      - "8888:8888"
+    environment:
+      - SPRING_PROFILES_ACTIVE=dev
+      - KEYCLOAK_ISSUER_URI=http://localhost:8080/realms/anunextgen
+      - KEYCLOAK_JWKS_URI=http://keycloak:8080/realms/anunextgen/protocol/openid-connect/certs
+      - KEYCLOAK_URL=http://keycloak:8080
+      - KEYCLOAK_DEFAULT_REALM=anunextgen
+    depends_on:
+      keycloak:
+        condition: service_healthy
+
+  # ─── MICROSERVICES ───────────────────────────────────
+
+  tenant-service:
+    build: ./services/tenant-service
+    ports:
+      - "8102:8080"
+    environment:
+      - SPRING_PROFILES_ACTIVE=dev
+      - SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI=http://keycloak:8080/realms/anunextgen/protocol/openid-connect/certs
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/tenant_db
+      - SPRING_DATASOURCE_USERNAME=root
+      - SPRING_DATASOURCE_PASSWORD=password
+      - SPRING_RABBITMQ_HOST=rabbitmq
+      - KEYCLOAK_URL=http://keycloak:8080
+      - KEYCLOAK_ADMIN_USER=admin
+      - KEYCLOAK_ADMIN_PASSWORD=admin
+      - KEYCLOAK_CLIENT_SECRET=tenant-service-secret
+      - GMAIL_USER=duddukurisaikiran03@gmail.com
+      - GMAIL_APP_PASSWORD=dytlplarmhorwstd
+      - BREVO_SENDER_NAME=AnuNextGen
+      - PLATFORM_BASE_URL=http://localhost:3000
+      - APP_BASE_URL=http://localhost:5000
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      keycloak:
+        condition: service_healthy
+
+  anuapiclient-service:
+    build: ./services/anuapiclient-service
+    ports:
+      - "8101:8101"
+    environment:
+      - SPRING_PROFILES_ACTIVE=dev
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/apiclient_db
+      - SPRING_DATASOURCE_USERNAME=root
+      - SPRING_DATASOURCE_PASSWORD=password
+      - KEYCLOAK_ISSUER_URI=http://localhost:8080/realms/anunextgen
+      - KEYCLOAK_JWKS_URI=http://keycloak:8080/realms/anunextgen/protocol/openid-connect/certs
+    depends_on:
+      postgres:
+        condition: service_healthy
+      keycloak:
+        condition: service_healthy
+
+volumes:
+  pg-data-v2:
+  pgadmin-data:

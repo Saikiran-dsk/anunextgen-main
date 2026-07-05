@@ -1,0 +1,149 @@
+server:
+  port: 8888
+
+spring:
+  application:
+    name: api-gateway
+  autoconfigure:
+    exclude: org.springframework.boot.autoconfigure.r2dbc.R2dbcAutoConfiguration
+  cloud:
+    gateway:
+      routes:
+        # Public routes
+        - id: public-routes
+          uri: http://tenant-service:8080
+          predicates:
+            - Path=/api/public/**
+
+        # Platform Admin routes
+        - id: platform-admin
+          uri: http://tenant-service:8080
+          predicates:
+            - Path=/api/platform/**
+          filters:
+            - TokenRelay
+
+        # Admin routes
+        - id: admin-service
+          uri: http://admin-service:8104
+          predicates:
+            - Path=/api/admin/**
+          filters:
+            - TokenRelay
+
+        # Tenant routes
+        - id: tenant-management
+          uri: http://tenant-service:8080
+          predicates:
+            - Path=/api/tenant/**
+          filters:
+            - TokenRelay
+
+        # User routes
+        - id: user-routes
+          uri: http://tenant-service:8080
+          predicates:
+            - Path=/api/users/**
+          filters:
+            - TokenRelay
+
+        # Anudocs routes
+        - id: anudocs-http
+          uri: http://anudocs-service:8084
+          predicates:
+            - Path=/api/documents/**
+          filters:
+            - TokenRelay
+        - id: anudocs-ws
+          uri: ws://anudocs-service:8084
+          predicates:
+            - Path=/ws/documents/**
+
+        # Mail routes
+        - id: mail-routes
+          uri: http://mail-service:8080
+          predicates:
+            - Path=/api/mail/**
+          filters:
+            - TokenRelay
+
+        # Board routes
+        - id: board-routes
+          uri: http://board-service:8080
+          predicates:
+            - Path=/api/whiteboards/**
+          filters:
+            - TokenRelay
+
+        # Drive routes
+        - id: drive-routes
+          uri: http://drive-service:8080
+          predicates:
+            - Path=/api/drive/**
+          filters:
+            - TokenRelay
+
+        # API Client Data routes
+        - id: apiclient-data-routes
+          uri: http://anuapiclient-service:8101
+          predicates:
+            - Path=/api/collections/**, /api/requests/**, /api/environments/**, /api/history/**
+          filters:
+            - TokenRelay
+
+        # API Client Execution routes
+        - id: apiclient-execution-routes
+          uri: http://anuapiclient-service:8101
+          predicates:
+            - Path=/api/execute/**
+          filters:
+            - TokenRelay
+
+        # API Client AI routes
+        - id: apiclient-ai-routes
+          uri: http://ai-service:8080
+          predicates:
+            - Path=/api/ai/**
+          filters:
+            - TokenRelay
+
+        # Vault routes
+        - id: vault-routes
+          uri: http://vault-service:8080
+          predicates:
+            - Path=/api/vault/**
+          filters:
+            - TokenRelay
+
+        # AnuNotes routes
+        - id: anunote-routes
+          uri: http://anunote-service:8086
+          predicates:
+            - Path=/api/notes/**
+          filters:
+            - TokenRelay
+
+        # AnuSheets routes
+        - id: anusheets-routes
+          uri: http://anusheets-service:8085
+          predicates:
+            - Path=/api/v1/sheets/**, /api/v1/spreadsheet/**
+          filters:
+            - TokenRelay
+
+  security:
+
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${KEYCLOAK_ISSUER_URI:http://localhost:8080/realms/anunextgen}
+          jwk-set-uri: ${KEYCLOAK_JWKS_URI:http://keycloak:8080/realms/anunextgen/protocol/openid-connect/certs}
+
+logging:
+  level:
+    org.springframework.cloud.gateway: TRACE
+    org.springframework.security: DEBUG
+
+keycloak:
+  base-url: ${KEYCLOAK_URL:http://keycloak:8080}
+  default-realm: ${KEYCLOAK_DEFAULT_REALM:anunextgen}

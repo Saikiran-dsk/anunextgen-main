@@ -1,0 +1,32 @@
+{
+  "$schema": "https://schema.tauri.app/config/2.0.0",
+  "productName": "anu-next-gen",
+  "identifier": "com.anu.nextgen",
+  "version": "1.0.0",
+  "build": {
+    "beforeDevCommand": "",
+    "beforeBuildCommand": "npm run build -w shell-app",
+    "devUrl": "http://localhost:5000",
+    "frontendDist": "../../../apps/shell/dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Anu Next Gen",
+        "width": 1280,
+        "height": 800,
+        "resizable": true,
+        "fullscreen": false,
+        "decorations": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' http://localhost:*; style-src 'self' 'unsafe-inline' http://localhost:*; img-src 'self' data: http://localhost:*; connect-src 'self' http://localhost:* ws://localhost:* https://*; font-src 'self' data: http://localhost:*;"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "publisher": "AnuNextGen"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2020", "DOM", "DOM.Iterable"],
+    "jsx": "react-jsx",
+    "strict": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "resolveJsonModule": true,
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+    "paths": {
+      "@anu/ui": ["./apps/anu-api-client/src/components/ui/index.ts"],
+      "@anu/ui/*": ["./apps/anu-api-client/src/components/ui/*"],
+      "@anu/auth": ["./apps/anu-api-client/src/services/auth/index.ts"],
+      "@anu/auth/*": ["./apps/anu-api-client/src/services/auth/*"],
+      "@anu/state": ["./apps/anu-api-client/src/store/internal/index.ts"],
+      "@anu/state/*": ["./apps/anu-api-client/src/store/internal/*"],
+      "@anu/utils": ["./apps/anu-api-client/src/lib/utils/index.ts"],
+      "@anu/utils/*": ["./apps/anu-api-client/src/lib/utils/*"]
+    }
+  }
+}

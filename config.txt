@@ -1,0 +1,16 @@
+
+Brevo SMTP Key 
+xsmtpsib-3f543051ca19ae1f1c20b821992c0b8ebec4db8dfa05e5bdc3af3eac98bf49c1-g5eNJV8hn2R5nkgG
+
+SMTP Server
+smtp-relay.brevo.com
+Port
+587
+Login
+a30aac001@smtp-brevo.com
+
+sender email 
+duddukurisaikiran03@gmail.com
+
+
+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

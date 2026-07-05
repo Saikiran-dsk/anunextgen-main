@@ -1,0 +1,164 @@
+{
+  "id": "anunextgen",
+  "realm": "anunextgen",
+  "enabled": true,
+  "registrationAllowed": true,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "verifyEmail": true,
+  "resetPasswordAllowed": true,
+  "accessTokenLifespan": 86400,
+  "ssoSessionIdleTimeout": 604800,
+  "ssoSessionMaxLifespan": 604800,
+  "roles": {
+    "realm": [
+      { "name": "PLATFORM_OWNER", "description": "Global platform owner" },
+      { "name": "PLATFORM_ADMIN", "description": "Platform administrator" },
+      { "name": "TENANT_OWNER", "description": "Tenant organization owner", "composite": true, "composites": { "realm": ["TENANT_ADMIN"] } },
+      { "name": "TENANT_ADMIN", "description": "Tenant administrator", "composite": true, "composites": { "realm": ["USER"] } },
+      { "name": "USER", "description": "Regular tenant user" }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "marketing-app",
+      "enabled": true,
+      "publicClient": true,
+      "directAccessGrantsEnabled": true,
+      "rootUrl": "http://localhost:3000",
+      "baseUrl": "/",
+      "redirectUris": ["http://localhost:3000/*"],
+      "webOrigins": ["*"],
+      "fullScopeAllowed": true
+    },
+    {
+      "clientId": "mfe-shell",
+      "enabled": true,
+      "publicClient": true,
+      "directAccessGrantsEnabled": true,
+      "rootUrl": "http://localhost:5000",
+      "baseUrl": "/",
+      "redirectUris": ["http://localhost:5000/*", "http://localhost:3002/*"],
+      "webOrigins": ["*"],
+      "fullScopeAllowed": true
+    },
+    {
+      "clientId": "admin-console",
+      "enabled": true,
+      "publicClient": false,
+      "secret": "admin-console-secret",
+      "rootUrl": "http://localhost:3001",
+      "baseUrl": "/",
+      "redirectUris": ["http://localhost:3001/*", "http://localhost:3004/*"],
+      "webOrigins": ["*"],
+      "fullScopeAllowed": true
+    },
+    {
+      "clientId": "api-gateway",
+      "enabled": true,
+      "publicClient": false,
+      "secret": "api-gateway-secret",
+      "fullScopeAllowed": true
+    },
+    {
+      "clientId": "tenant-service",
+      "enabled": true,
+      "publicClient": false,
+      "secret": "tenant-service-secret",
+      "serviceAccountsEnabled": true,
+      "fullScopeAllowed": true
+    }
+  ],
+  "clientScopes": [
+    {
+      "name": "worksuite-custom-claims",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "true",
+        "display.on.consent.screen": "true"
+      },
+      "protocolMappers": [
+        {
+          "name": "org_id",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "config": {
+            "user.attribute": "org_id",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "claim.name": "org_id",
+            "jsonType.label": "String"
+          }
+        },
+        {
+          "name": "org_slug",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "config": {
+            "user.attribute": "org_slug",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "claim.name": "org_slug",
+            "jsonType.label": "String"
+          }
+        },
+        {
+          "name": "workspace_email",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "config": {
+            "user.attribute": "workspace_email",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "claim.name": "workspace_email",
+            "jsonType.label": "String"
+          }
+        },
+        {
+          "name": "user_role",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "config": {
+            "user.attribute": "roles",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "claim.name": "roles",
+            "jsonType.label": "String"
+          }
+        }
+      ]
+    }
+  ],
+  "defaultDefaultClientScopes": [
+    "role_list",
+    "profile",
+    "email",
+    "worksuite-custom-claims"
+  ],
+  "users": [
+    {
+      "username": "admin",
+      "enabled": true,
+      "email": "admin@anunextgen.com",
+      "emailVerified": true,
+      "firstName": "Admin",
+      "lastName": "User",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "PLATFORM_OWNER",
+        "TENANT_OWNER"
+      ],
+      "clientRoles": {
+        "mfe-shell": [
+          "uma_protection"
+        ]
+      }
+    }
+  ]
+}

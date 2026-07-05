@@ -1,0 +1,49 @@
+{
+  "name": "anunextgen",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "workspaces": [
+    "apps/*",
+    "portal/*",
+    "apps/desktop"
+  ],
+  "scripts": {
+    "desktop:install": "npm install -w apps/desktop",
+    "desktop:run": "concurrently \"npm run dev -w shell-app\" \"set PATH=%USERPROFILE%\\.cargo\\bin;%PATH% && npx tauri dev\"",
+    "desktop:build": "npm run build:core && set PATH=%USERPROFILE%\\.cargo\\bin;%PATH% && npx tauri build",
+    "dev:core": "concurrently \"npm run dev -w shell-app\" \"npm run build -w anuapistudio && npm run preview -w anuapistudio\"",
+    "build:core": "concurrently \"npm run build -w shell-app\" \"npm run build -w anuapistudio\"",
+    "dev": "npm run build:remotes:core && concurrently \"npm run dev -w shell-app\" \"npm run preview:remotes:core\"",
+    "start:focused": "concurrently \"npm run dev:core\"",
+    "build:remotes:core": "concurrently \"npm run build -w anuapistudio\"",
+    "preview:remotes:core": "concurrently \"npm run preview -w anuapistudio\"",
+    "build:remotes": "concurrently \"npm run build -w anu-note-app\" \"npm run build -w anu-docs-app\" \"npm run build -w anu-sheets-app\" \"npm run build -w planner-app\" \"npm run build -w drive-app\" \"npm run build -w slides-app\" \"npm run build -w forms-app\" \"npm run build -w sign-app\" \"npm run build -w chat-app\" \"npm run build -w mail-app\" \"npm run build -w meet-app\" \"npm run build -w git-app\" \"npm run build -w anuapistudio\" \"npm run build -w board-app\" \"npm run build -w marketing-app\"",
+    "preview:remotes": "concurrently \"npm run preview -w anu-note-app\" \"npm run preview -w anu-docs-app\" \"npm run preview -w anu-sheets-app\" \"npm run preview -w planner-app\" \"npm run preview -w drive-app\" \"npm run preview -w slides-app\" \"npm run preview -w forms-app\" \"npm run preview -w sign-app\" \"npm run preview -w chat-app\" \"npm run preview -w mail-app\" \"npm run preview -w meet-app\" \"npm run preview -w git-app\" \"npm run preview -w anuapistudio\" \"npm run preview -w board-app\" \"npm run preview -w marketing-app\"",
+    "storybook": "npm run storybook -w @anu/storybook",
+    "build-storybook": "npm run build-storybook -w @anu/storybook",
+    "build": "npm run build --workspaces",
+    "install:all": "npm install"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "autoprefixer": "^10.4.27",
+    "diff": "^8.0.4",
+    "isomorphic-git": "^1.37.5",
+    "js-yaml": "^4.1.1",
+    "postcss": "^8.5.8",
+    "postcss-loader": "^8.2.1",
+    "react": "19.0.0",
+    "react-dom": "19.0.0"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "overrides": {
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "framer-motion": "12.0.0"
+  }
+}
